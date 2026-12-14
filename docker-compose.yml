@@ -1,0 +1,29 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: powercast-mongo
+    restart: unless-stopped
+    ports: ["27017:27017"]
+    volumes: ["mongo_data:/data/db"]
+  backend:
+    build: ./backend
+    container_name: powercast-api
+    restart: unless-stopped
+    ports: ["8000:8000"]
+    environment:
+      MONGO_URL: mongodb://mongo:27017
+      DB_NAME: powercast_bd
+      UPLOAD_DIR: /app/uploads
+      CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+    volumes: ["./backend/uploads:/app/uploads"]
+    depends_on: [mongo]
+  frontend:
+    build: ./frontend
+    container_name: powercast-web
+    restart: unless-stopped
+    ports: ["5173:5173"]
+    environment:
+      VITE_API_URL: http://localhost:8000/api
+    depends_on: [backend]
+volumes:
+  mongo_data:

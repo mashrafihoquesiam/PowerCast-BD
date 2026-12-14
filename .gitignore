@@ -1,0 +1,12 @@
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+backend/uploads/*
+!backend/uploads/.gitkeep
+!backend/uploads/demo-bangladesh-hourly.csv
+frontend/dist/
+/frontend/.tsupgrader/
+/.github/modernize/.runtime/
+.local/
+.DS_Store
